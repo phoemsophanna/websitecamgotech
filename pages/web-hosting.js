@@ -10,6 +10,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import Script from "next/script";
 import AnimatedText from "@/components/Common/AnimatedText";
 import useToggleTheme from "@/utils/useToggleTheme";
+import useHeaderHeight from "@/utils/useHeaderHeight";
 
 export async function getStaticProps() {
 	// fetch single post detail
@@ -50,6 +51,16 @@ export default function WebHosting(props) {
 		setCurrentPage(id);
 	};
 
+	const headerHeight = useHeaderHeight();
+
+	const scrollToPlans = () => {
+		const container = document.getElementById("Container");
+		const categoryBar = document.querySelector(".pricing-area .swiper-category");
+		if (!container) return;
+		const offset = headerHeight + (categoryBar?.offsetHeight || 0);
+		window.scrollTo({ top: container.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+	};
+
 	return (
 		<>
 			<Head>
@@ -81,7 +92,7 @@ export default function WebHosting(props) {
 			</Head>
 			<Navbar />
 
-			<div className="pricing-area pricing-bg" style={{ borderTop: "0px solid", backgroundImage: `url(${isThemeDark ? "/images/3.web-hosting-black.webp" : "/images/3.web-hosting-ligh.webp"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			<div className="pricing-area pricing-bg" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/3.web-hosting-black.webp" : "/images/3.web-hosting-ligh.webp"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
 				<div className="container">
 					<div className="section-title">
 						<span style={{visibility: "hidden"}}>WEB HOSTING</span>
@@ -91,13 +102,13 @@ export default function WebHosting(props) {
 					</div>
 
 					{group.length > 0 ? (
-						<div className="swiper-category">
+						<div className="swiper-category" style={{ position: "sticky", top: headerHeight, zIndex: 5 }}>
 							<Swiper
 								slidesPerView="auto"
 								freeMode={true} 
 							>
 								{group?.map((el, index) => (
-									<SwiperSlide key={index} className={el.id === currentPage ? "filter mixitup-control-active" : "filter"} onClick={() => handleChangeGroup(el.id)}>
+									<SwiperSlide key={index} className={el.id === currentPage ? "filter mixitup-control-active" : "filter"} onClick={() => { handleChangeGroup(el.id); scrollToPlans(); }}>
 										{el.title}
 									</SwiperSlide>
 								))}
@@ -116,12 +127,12 @@ export default function WebHosting(props) {
 						// </ul>
 					) : null}
 
-					<div className="row justify-content-center">
+					<div id="Container" className="row justify-content-center">
 						{plans.length > 0
 							? plans.map((el, index) =>
 									el.hostingGroup && JSON.parse(el.hostingGroup).includes(`${currentPage}`) ? (
 										<div className="col-lg-4 col-md-6" key={index}>
-											<div className="single-pricing-card" data-aos="fade-up" data-aos-delay="70" data-aos-duration="1000" data-aos-once="true">
+											<div className="single-pricing-card web-hosting-card" data-aos="fade-up" data-aos-delay="70" data-aos-duration="1000" data-aos-once="true">
 												<h3>{el.type}</h3>
 												<div className="price">
 													{el.pricePerYear} <span>/ Year</span>

@@ -1476,7 +1476,7 @@ Services Area CSS
 	transform: scale(1.1);
 	/* -webkit-filter: blur(2px);
 	filter: blur(2px); */
-	filter: brightness(0.4);
+	/* filter: brightness(0.4); */
 }
 
 .services-item:hover .services-content h3 a {
@@ -11061,6 +11061,37 @@ h2.swal2-title {
 	box-shadow: 0 0 10px 5px #00000044;
 }
 
+/* Rainbow border on hover (same effect as .service-page .services-item) */
+.web-hosting-card {
+	isolation: isolate;
+}
+
+.web-hosting-card::before {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	padding: 2px;
+	background: conic-gradient(
+		from var(--rainbow-angle, 0deg),
+		transparent 1%, #3043ff, var(--main-color) 100%
+	);
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0;
+	z-index: -1;
+	transition: opacity 0.3s ease;
+}
+
+.web-hosting-card:hover::before {
+	opacity: 1;
+	animation: rainbow-border 10s linear infinite;
+}
+
 .single-pricing-card .pricing-list li i {
 	background-color: transparent;
 	border-color: rgba(255, 255, 255, 0.377) !important;
@@ -11737,6 +11768,37 @@ h2.swal2-title {
 
 .service-page .services-item {
 	padding: 25px !important;
+}
+
+/* Rainbow border on hover (same effect as .working-process-item) */
+.service-page .services-item {
+	isolation: isolate;
+}
+
+.service-page .services-item::before {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	padding: 2px;
+	background: conic-gradient(
+		from var(--rainbow-angle, 0deg),
+		transparent 1%, #3043ff, var(--main-color) 100%
+	);
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0;
+	z-index: -1;
+	transition: opacity 0.3s ease;
+}
+
+.service-page .services-item:hover::before {
+	opacity: 1;
+	animation: rainbow-border 10s linear infinite;
 }
 
 .list-benifit {

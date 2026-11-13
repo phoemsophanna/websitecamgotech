@@ -8,7 +8,7 @@ const ServicesDetailsContent = ({ service, background }) => {
 				<div className="container">
 					<div className="services-details-desc">
 						<div className="article-services-image">
-							<img src={`${api.FILE_URI}${service.image}`} alt={service.image} style={{ width: "100%", maxHeight: "500px", objectFit: "cover" }} />
+							<img src={`${api.FILE_URI}${service.image}`} alt={service.image} style={{ width: "100%" }} />
 						</div>
 						<h2 className="mt-4 mb-3">{service.title || ""}</h2>
 						<div dangerouslySetInnerHTML={{ __html: service.content }}></div>

@@ -11,6 +11,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import Script from "next/script";
 import AnimatedText from "@/components/Common/AnimatedText";
 import useToggleTheme from "@/utils/useToggleTheme";
+import useHeaderHeight from "@/utils/useHeaderHeight";
 
 const NUMBER_OF_USERS_TO_FETCH = 12;
 
@@ -25,6 +26,15 @@ export default function Projects(props) {
 	const [allowScroll, setAllowScroll] = useState(true);
 	const { isThemeDark } = useToggleTheme();
 	const { ref, inView } = useInView();
+	const headerHeight = useHeaderHeight();
+
+	const scrollToProjects = () => {
+		const container = document.getElementById("Container");
+		const categoryBar = document.querySelector(".projects-area .swiper-category");
+		if (!container) return;
+		const offset = headerHeight + (categoryBar?.offsetHeight || 0);
+		window.scrollTo({ top: container.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+	};
 
 	const handleSelectTypeProject = (id) => {
 		setProjectCategory((state) => state.map((el) => ({ ...el, isActive: el.id === id })));
@@ -99,7 +109,7 @@ export default function Projects(props) {
 			</Head>
 			<Navbar />
 
-			<div className="projects-area project-bg" style={{ borderTop: "0px solid", backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			<div className="projects-area project-bg" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
 				<div className="container">
 					<div className="section-title">
 						<span style={{visibility: "hidden"}}>OUR PROJECTS</span>
@@ -107,17 +117,17 @@ export default function Projects(props) {
 						{/* <h2 dangerouslySetInnerHTML={{ __html: setting?.title }}></h2> */}
 						<p style={{ fontSize: "19px" }} dangerouslySetInnerHTML={{ __html: setting?.description }}></p>
 					</div>
-					<div className="swiper-category">
+					<div className="swiper-category" style={{ position: "sticky", top: headerHeight, zIndex: 5 }}>
 						<Swiper 
 							slidesPerView="auto"
 							freeMode={true} 
 						>
 							{projectCategory?.map((el, index) => (
-								<SwiperSlide key={index} className={el.isActive ? "filter mixitup-control-active" : "filter"} onClick={() => handleSelectTypeProject(el.id)}>
+								<SwiperSlide key={index} className={el.isActive ? "filter mixitup-control-active" : "filter"} onClick={() => { handleSelectTypeProject(el.id); scrollToProjects(); }}>
 									{el.name}
 								</SwiperSlide>
 							))}
-							<SwiperSlide className={isAll ? "filter mixitup-control-active" : "filter"} onClick={() => handleSelectTypeProject(0)}>
+							<SwiperSlide className={isAll ? "filter mixitup-control-active" : "filter"} onClick={() => { handleSelectTypeProject(0); scrollToProjects(); }}>
 								All
 							</SwiperSlide>
 						</Swiper>
