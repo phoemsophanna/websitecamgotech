@@ -1,9 +1,9 @@
 import React from "react";
 
-const GoogleMap = ({ embedMap, background }) => {
+const GoogleMap = ({ embedMap, isThemeDark }) => {
 	return (
 		<>
-			<div className="location-iframe" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			<div className="location-iframe" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }}>
 				<div className="container">
 					<div className="map-location">
 						<iframe

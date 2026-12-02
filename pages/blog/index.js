@@ -52,7 +52,7 @@ export default function Blog2(props) {
 			</Head>
 			<Navbar />
 
-			{articles?.length > 0 ? <BlogGridStyle2 articles={articles} setting={settings?.techNews} styleCss={{ borderTop: "0px solid", backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})` }} /> : null}
+			{articles?.length > 0 ? <BlogGridStyle2 articles={articles} setting={settings?.techNews} styleCss={{ borderTop: "0px solid", background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }} /> : null}
 
 			<Footer />
 		</>

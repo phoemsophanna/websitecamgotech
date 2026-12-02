@@ -2125,3 +2125,13 @@ p {
 .widget-area .widget_categories .list li a {
 	font-size: 19px
 }
+
+@media screen and (min-width: 992px) {
+	.services-slides .swiper-pagination {
+		margin-top: 40px;
+	}
+
+	.home-slides .swiper-pagination {
+		bottom: 60px;
+	}
+}

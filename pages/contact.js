@@ -64,7 +64,7 @@ export default function Contact(props) {
 
 			<ContactForm thumbnail={contact?.thumbnail} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} />
 
-			<GoogleMap embedMap={contact?.embedMap} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} />
+			<GoogleMap embedMap={contact?.embedMap} isThemeDark={isThemeDark} />
 
 			<Footer />
 		</>

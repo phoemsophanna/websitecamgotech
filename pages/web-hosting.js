@@ -92,7 +92,8 @@ export default function WebHosting(props) {
 			</Head>
 			<Navbar />
 
-			<div className="pricing-area pricing-bg" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/3.web-hosting-black.webp" : "/images/3.web-hosting-ligh.webp"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			{/* <div className="pricing-area pricing-bg" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/3.web-hosting-black.webp" : "/images/3.web-hosting-ligh.webp"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}> */}
+			<div className="pricing-area pricing-bg" style={{ borderTop: "0px solid", overflow: "visible", background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 				<div className="container">
 					<div className="section-title">
 						<span style={{visibility: "hidden"}}>WEB HOSTING</span>

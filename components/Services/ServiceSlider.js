@@ -5,10 +5,11 @@ import { Autoplay, Pagination } from "swiper";
 import { api } from "@/utils/config";
 import AnimatedText from "../Common/AnimatedText";
 
-const ServiceSlider = ({ services, hasBgColor, setting, background, related_service = false }) => {
+const ServiceSlider = ({ services, hasBgColor, setting, background, related_service = false, isThemeDark }) => {
 	return (
 		<>
-			<div className={"services-area homepage"} style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			{/* <div className={"services-area homepage"} style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}> */}
+			<div className={"services-area homepage"} style={{background: `${isThemeDark ? "linear-gradient(135deg, #000000 0%, #111113 45%, #000000 100%)" : "linear-gradient(135deg, #010522 0%, #010e4f 50%, #010522 100%)"} `}}>
 				<div className="container">
 					<div className="section-title" data-aos="fade-down" data-aos-delay="80" data-aos-duration="800" data-aos-once="true">
 						{

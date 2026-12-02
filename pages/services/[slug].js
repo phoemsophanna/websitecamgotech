@@ -130,7 +130,7 @@ export default function ServiceDetails(props) {
 
 			{relatedServices.length > 0 ? (
 				<div className="radius-0">
-					<ServiceSlider hasBgColor={true} services={relatedServices} setting={settings?.service} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} related_service={true} />
+					<ServiceSlider isThemeDark={isThemeDark} hasBgColor={true} services={relatedServices} setting={settings?.service} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} related_service={true} />
 				</div>
 			) : null}
 

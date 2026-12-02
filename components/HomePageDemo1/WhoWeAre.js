@@ -11,7 +11,8 @@ const WhoWeAre = ({ item }) => {
 	if(!item) return; 
 	return (
 		<>
-			<div className="about-area ptb-100" style={{backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			{/* <div className="about-area ptb-100" style={{backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}> */}
+			<div className="about-area ptb-100" style={{background: `${isThemeDark ? "linear-gradient(135deg, #000000 0%, #060607 45%, #0E0E11 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"}`}}>
 				<div className="container">
 					<div className="row align-items-center">
 						{

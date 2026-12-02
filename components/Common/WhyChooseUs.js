@@ -3,7 +3,7 @@ import Tilt from "react-next-tilt";
 import { api } from "@/utils/config";
 import AnimatedText from "./AnimatedText";
 
-const WhyChooseUs = ({ performances, setting, background }) => {
+const WhyChooseUs = ({ performances, setting, background, isThemeDark }) => {
 	const [items, setItems] = React.useState([]);
 	console.log(performances);
 	useEffect(() => {
@@ -16,7 +16,7 @@ const WhyChooseUs = ({ performances, setting, background }) => {
 
 	return (
 		<>
-			<div className="choose-area pt-100 pb-75" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			<div className="choose-area pt-100 pb-75" style={isThemeDark ? { backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" } : { background: `linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)` }}>
 				<div className="container">
 					<div className="section-title">
 						<span>WHY CHOOSE US</span>

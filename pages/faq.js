@@ -9,6 +9,7 @@ import { api } from "@/utils/config";
 import Head from "next/head";
 import GlobalContext from "@/utils/global-context";
 import Script from "next/script";
+import useToggleTheme from "@/utils/useToggleTheme";
 
 export async function getStaticProps() {
 	// fetch single post detail
@@ -23,6 +24,7 @@ export async function getStaticProps() {
 export default function Faq(props) {
 	const [faqs, setFaqs] = useState([]);
 	const global = useContext(GlobalContext);
+	const { isThemeDark } = useToggleTheme();
 
 	useEffect(() => {
 		setFaqs(props.faqs);
@@ -59,7 +61,7 @@ export default function Faq(props) {
 			</Head>
 			<Navbar />
 
-			<FaqContent faqs={faqs} background={`${api.FILE_URI}${global.data?.pageBanner?.FaqPage}`} />
+			<FaqContent faqs={faqs} isThemeDark={isThemeDark} background={`${api.FILE_URI}${global.data?.pageBanner?.FaqPage}`} />
 
 			<Footer />
 		</>

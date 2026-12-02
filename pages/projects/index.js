@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Footer from "@/components/Layout/Footer";
 import Navbar from "@/components/Layout/Navbar";
@@ -12,6 +12,7 @@ import Script from "next/script";
 import AnimatedText from "@/components/Common/AnimatedText";
 import useToggleTheme from "@/utils/useToggleTheme";
 import useHeaderHeight from "@/utils/useHeaderHeight";
+import { gsap } from "gsap";
 
 const NUMBER_OF_USERS_TO_FETCH = 12;
 
@@ -27,6 +28,9 @@ export default function Projects(props) {
 	const { isThemeDark } = useToggleTheme();
 	const { ref, inView } = useInView();
 	const headerHeight = useHeaderHeight();
+	const pageRef = useRef(null);
+	const gridRef = useRef(null);
+	const isFirstLoadRef = useRef(true);
 
 	const scrollToProjects = () => {
 		const container = document.getElementById("Container");
@@ -53,30 +57,73 @@ export default function Projects(props) {
 		const response = await fetch(`${api.BASE_URL}/project-list?page=1&size=${offset}&categoryId=${categoryId}`);
 		const responseData = await response.json();
 		if (responseData.status == "success") {
-			// responseData.projects.forEach(el => {
-			// 	if(!projects.find(pro => pro.id == el.id)) {
-			// 		projects.push(el);
-			// 		data.push(el);
-			// 	}
-			// });
-
 			setProjects(responseData.projects);
 			setData(responseData.projects);
-			// setAllowScroll(categoryId == 'all');
 		}
 	}
 
 	useEffect(() => {
 		setSetting(props?.settings.project);
 		setProjectCategory(props?.projectCategory.map((el) => ({ ...el, isActive: false })));
-		const categoryId = props?.projectCategory.find((el,index) => index == 0);
-		// if (inView && allowScroll) {
-		if(categoryId.id){
+		const categoryId = props?.projectCategory.find((el, index) => index == 0);
+		if (categoryId?.id) {
 			handleSelectTypeProject(categoryId.id);
 		}
-		// setOffset(offset + NUMBER_OF_USERS_TO_FETCH);
-		// }
 	}, []);
+
+	// Entrance animation for header description & category bar
+	useEffect(() => {
+		if (!pageRef.current) return;
+		const ctx = gsap.context(() => {
+			gsap.fromTo(
+				".projects-page-desc",
+				{ opacity: 0, y: 24, filter: "blur(6px)" },
+				{ opacity: 1, y: 0, filter: "blur(0px)", duration: 1.2, delay: 0.7, ease: "power2.out", clearProps: "filter" }
+			);
+			gsap.fromTo(
+				".projects-page .swiper-category",
+				{ opacity: 0, y: 20 },
+				{ opacity: 1, y: 0, duration: 1.1, delay: 0.95, ease: "power2.out" }
+			);
+		}, pageRef);
+
+		return () => ctx.revert();
+	}, []);
+
+	// Staggered GSAP reveal whenever projects list updates (initial load + category switch)
+	useEffect(() => {
+		if (!gridRef.current || projects.length === 0) return;
+		const cards = gridRef.current.querySelectorAll(".project-card-col");
+		if (!cards.length) return;
+
+		const isInitial = isFirstLoadRef.current;
+		isFirstLoadRef.current = false;
+
+		const ctx = gsap.context(() => {
+			gsap.fromTo(
+				cards,
+				{
+					opacity: 0,
+					y: 44,
+					scale: 0.96,
+					filter: "blur(8px)",
+				},
+				{
+					opacity: 1,
+					y: 0,
+					scale: 1,
+					filter: "blur(0px)",
+					delay: isInitial ? 0.9 : 0.25,
+					duration: isInitial ? 1.3 : 1.1,
+					stagger: isInitial ? 0.18 : 0.14,
+					ease: "power2.out",
+					clearProps: "transform,filter",
+				}
+			);
+		}, gridRef);
+
+		return () => ctx.revert();
+	}, [projects]);
 
 	return (
 		<>
@@ -109,13 +156,13 @@ export default function Projects(props) {
 			</Head>
 			<Navbar />
 
-			<div className="projects-area project-bg" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			<div ref={pageRef} className="projects-area project-bg projects-page" style={{ borderTop: "0px solid", overflow: "visible", backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
 				<div className="container">
 					<div className="section-title">
 						<span style={{visibility: "hidden"}}>OUR PROJECTS</span>
 						<AnimatedText as="h2" className="title" html={setting?.title} />
 						{/* <h2 dangerouslySetInnerHTML={{ __html: setting?.title }}></h2> */}
-						<p style={{ fontSize: "19px" }} dangerouslySetInnerHTML={{ __html: setting?.description }}></p>
+						<p className="projects-page-desc" style={{ fontSize: "19px" }} dangerouslySetInnerHTML={{ __html: setting?.description }}></p>
 					</div>
 					<div className="swiper-category" style={{ position: "sticky", top: headerHeight, zIndex: 5 }}>
 						<Swiper 
@@ -143,16 +190,10 @@ export default function Projects(props) {
 						))}
 					</ul> */}
 
-					<div id="Container" className="row justify-content-center">
+					<div id="Container" ref={gridRef} className="row justify-content-center">
 						{projects?.map((el, index) => (
-							<div className="col-lg-4 col-md-6" key={index}>
-								<div
-									className="single-projects-item"
-									data-aos="fade-up"
-									data-aos-delay={50 + index * 10}
-									data-aos-duration={500 + index * 100}
-									data-aos-once="true"
-								>
+							<div className="col-lg-4 col-md-6 project-card-col" key={el.id || index}>
+								<div className="single-projects-item">
 									<div className="projects-image">
 										<a href={el.websiteLink} target="_blank" rel="noreferrer">
 											<img src={`${api.FILE_URI}${el.image}`} alt={el.image} />
@@ -213,7 +254,7 @@ export default function Projects(props) {
 											{el.tiktokLink && (
 												<li>
 													<a href={el.tiktokLink} target="_blank" rel="noreferrer">
-														<i className="ri-tiktok-fill"></i>	
+														<i className="ri-tiktok-fill"></i>
 													</a>
 												</li>
 											)}

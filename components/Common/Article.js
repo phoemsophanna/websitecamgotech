@@ -6,12 +6,13 @@ import { api } from "@/utils/config";
 import { DateTimeFormat } from "@/utils/DateTimeFormate";
 import AnimatedText from "./AnimatedText";
 
-const Article = ({ articles, setting, color = null, background }) => {
+const Article = ({ articles, setting, color = null, background, isThemeDark }) => {
 	const swiperRef = React.useRef();
 
 	return (
 		<>
-			<div className={`blog-area homepage`} style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			{/* <div className={`blog-area homepage`} style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}> */}
+			<div className={`blog-area homepage`} style={{background: `${isThemeDark ? "linear-gradient(135deg, #000000 0%, #111113 45%, #000000 100%)" : "linear-gradient(135deg, #010522 0%, #010e4f 50%, #010522 100%)" }`}}>
 				<div className="container">
 					<div className="section-title">
 						<span>ARTICLE</span>

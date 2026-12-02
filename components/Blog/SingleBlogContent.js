@@ -3,10 +3,10 @@ import Sidebar from "./Sidebar";
 import { api, web } from "@/utils/config";
 import { DateTimeFormat } from "@/utils/DateTimeFormate";
 
-const SingleBlogContent = ({ article, articles, services, background }) => {
+const SingleBlogContent = ({ article, articles, services, background, isThemeDark }) => {
 	return (
 		<>
-			<div className="blog-details-area" style={{ backgroundImage: background, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			<div className="blog-details-area" style={{ background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }}>
 				<div className="container">
 					<div className="row">
 						<div className="col-lg-8 col-md-12">

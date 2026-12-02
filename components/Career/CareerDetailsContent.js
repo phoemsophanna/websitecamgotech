@@ -1,9 +1,12 @@
+import useToggleTheme from "@/utils/useToggleTheme";
 import React from "react";
 
 const CareerDetailsContent = ({ career, background }) => {
+	const { isThemeDark } = useToggleTheme();
+
 	return (
 		<>
-			<div className="career-details-area" style={{backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundRepeat: "no-repeat"}}>
+			<div className="career-details-area" style={{ background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }}>
 				<div className="container">
 					<div className="row">
 						<div className="col-lg-9 col-md-12">

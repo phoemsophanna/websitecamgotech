@@ -4,10 +4,11 @@ import Tilt from "react-next-tilt";
 import { api } from "@/utils/config";
 import AnimatedText from "./AnimatedText";
 
-const Skills = ({ bgColor, skillsets, setting, background }) => {
+const Skills = ({ bgColor, skillsets, setting, background, isThemeDark }) => {
 	return (
 		<>
-			<div className="skillsets" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			{/* <div className="skillsets" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}> */}
+			<div className="skillsets" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 				<div className="container">
 					<div className="row align-items-center">
 						<div className="col-lg-6 col-md-12">

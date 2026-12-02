@@ -9,11 +9,13 @@ import axios from "axios";
 import Head from "next/head";
 import { NextSeo } from "next-seo";
 import Script from "next/script";
+import useToggleTheme from "@/utils/useToggleTheme";
 
 export default function TermsOfService() {
 	const global = useContext(GlobalContext);
 	const [termService, setTermService] = useState(null);
 	const [meta, setMeta] = useState(null);
+	const { isThemeDark } = useToggleTheme();
 
 	useEffect(() => {
 		async function fetchTermService() {
@@ -92,7 +94,7 @@ export default function TermsOfService() {
 			/>
 			<Navbar />
 
-			<div className="terms-of-service-area" style={{ backgroundImage: `url(${api.FILE_URI}${global.data?.pageBanner?.TermsofServicePage})`, backgroundRepeat: "no-repeat", backgroundSize: "cover" }}>
+			<div className="terms-of-service-area" style={{ background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }}>
 				<div className="container">
 					<div className="row justify-content-center">
 						<div className="col-lg-10 col-md-12">

@@ -450,7 +450,8 @@ const HeroSlider = ({ sliders = [] }) => {
 
     return (
         <>
-            <div className="main-slides-area" style={{backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover"}}>
+            {/* <div className="main-slides-area" style={{backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover"}}> */}
+            <div className="main-slides-area" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 
                 {sliders.length <= 0 ? (
 
@@ -564,7 +565,7 @@ const HeroSlider = ({ sliders = [] }) => {
                                     <SwiperSlide
                                         key={index}
                                     >
-                                        <div className="main-slides-item" style={{backgroundImage: `url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`, backgroundRepeat: "no-repeat", backgroundSize: "cover"}}>
+                                        <div className="main-slides-item" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"}`}}>
 
                                             <div className="container-fluid">
 

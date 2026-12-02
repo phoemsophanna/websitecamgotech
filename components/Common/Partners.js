@@ -4,15 +4,15 @@ import { Autoplay } from "swiper";
 import { api } from "@/utils/config";
 import AnimatedText from "./AnimatedText";
 
-const Partners = ({ technologies, background }) => {
+const Partners = ({ technologies, background, isThemeDark }) => {
 	return (
 		<>
-			<div className="partner-area homepage" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			<div className="partner-area homepage" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 				<div className="partner-marquee">
+					<div className="section-title">
+						<AnimatedText as="h2" className="title" html={"Our Technology"} />
+					</div>
 					<div className="container-fluid">
-						<div className="section-title">
-							<AnimatedText as="h2" className="title" html={"Our Technology"} />
-						</div>
 						<div className="partner-track">
 							{technologies.map((el, index) => (
 								<div className="partner-card" key={`first-${index}`}>

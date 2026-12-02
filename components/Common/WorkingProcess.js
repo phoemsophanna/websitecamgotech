@@ -3,7 +3,7 @@ import Tilt from "react-next-tilt";
 import { api } from "@/utils/config";
 import AnimatedText from "./AnimatedText";
 
-const WorkingProcess = ({ performances, setting, background }) => {
+const WorkingProcess = ({ performances, setting, background, isThemeDark }) => {
 	const [items, setItems] = React.useState([]);
 	const [item, setItem] = React.useState(null);
 
@@ -22,7 +22,7 @@ const WorkingProcess = ({ performances, setting, background }) => {
 
 	return (
 		<>
-			<div className="choose-area pt-100 pb-75" style={{backgroundImage: `url(${background})`,backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}>
+			<div className="choose-area pt-100 pb-75" style={{background: `${isThemeDark ? "linear-gradient(135deg, #000000 0%, #060607 45%, #0E0E11 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 				<div className="container">
 					<div className="section-title">
 						<span>WORKING PROCCESS</span>

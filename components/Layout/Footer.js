@@ -24,7 +24,7 @@ const Footer = () => {
 
 	return (
 		<>
-			<footer className="footer-area pt-100" style={{backgroundImage: `url(${isThemeDark ? "/images/theme_dark.jpg" : "/images/theme_blue.jpg"})`}}>
+			<footer className="footer-area pt-100" style={{backgroundImage: `url(${isThemeDark ? "/images/footer_bg.jfif" : "/images/theme_blue.jpg"})`}}>
 				<div className="container">
 					<div className="row justify-content-between">
 

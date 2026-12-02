@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Accordion, AccordionItem, AccordionItemHeading, AccordionItemButton, AccordionItemPanel } from "react-accessible-accordion";
 import AnimatedText from "../Common/AnimatedText";
 
-const FaqContent = ({ faqs, background }) => {
+const FaqContent = ({ faqs, background, isThemeDark }) => {
 	return (
 		<>
-			<div className="faq-area" style={{ backgroundImage: `url(${background})` }}>
+			<div className="faq-area" style={{ background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} ` }}>
 				<div className="container">
 					<div className="section-title">
 						<span style={{visibility: "hidden"}}>FAQ</span>
