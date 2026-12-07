@@ -1,0 +1,11 @@
+services:
+  frontend:
+    image: ${DOCKER_IMAGE:-ghcr.io/phoemsophanna/websitecamgotech}:${IMAGE_TAG:-latest}
+    container_name: camgotech-frontend
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3005}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
