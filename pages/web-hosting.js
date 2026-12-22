@@ -24,12 +24,12 @@ export async function getStaticProps() {
 
 export default function WebHosting(props) {
 	const global = useContext(GlobalContext);
-	const [currentPage, setCurrentPage] = React.useState(null);
-	const [plans, setPlans] = React.useState([]);
-	const [group, setGroup] = React.useState([]);
-	const [defaultPlan, setDefaultPlan] = React.useState([]);
-	const [settings, setSettings] = React.useState(null);
-	const [meta, setMeta] = React.useState(null);
+	const [currentPage, setCurrentPage] = React.useState(props?.hostingGroup?.[0]?.id ?? null);
+	const [plans, setPlans] = React.useState(props?.hostingList || []);
+	const [group, setGroup] = React.useState(props?.hostingGroup || []);
+	const [defaultPlan, setDefaultPlan] = React.useState(props?.defaultPlan || []);
+	const [settings, setSettings] = React.useState(props?.settings || null);
+	const [meta, setMeta] = React.useState(props?.meta || null);
 	const { isThemeDark } = useToggleTheme();
 
 	useEffect(() => {
@@ -41,7 +41,7 @@ export default function WebHosting(props) {
 					setSettings(data.settings);
 					setPlans(data.hostingList);
 					setDefaultPlan(data.defaultPlan);
-					setCurrentPage(data.hostingGroup[0].id);
+					setCurrentPage(data.hostingGroup?.[0]?.id ?? null);
 					setMeta(data.meta);
 				}
 			});
@@ -181,7 +181,7 @@ export default function WebHosting(props) {
 										</div>
 									) : null
 							  )
-							: "Data Not Found"}
+							: null}
 					</div>
 					{defaultPlan.length > 0 ? (
 						<>
