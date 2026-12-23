@@ -13,53 +13,82 @@ import Script from "next/script";
 import useToggleTheme from "@/utils/useToggleTheme";
 
 export async function getStaticPaths() {
-	const response = await fetch(`${api.BASE_URL}/service-page`);
-	const data = await response.json();
+	try {
+		const response = await fetch(`${api.BASE_URL}/service-page`);
+		if (!response.ok) {
+			return { paths: [], fallback: true };
+		}
+		const data = await response.json();
+		const services = Array.isArray(data?.services) ? data.services : [];
 
-	return {
-		paths: data.services.map((service) => {
-			return {
-				params: {
-					slug: `${service.id}`,
-				},
-			};
-		}),
-		fallback: true,
-	};
+		const slugs = new Set();
+		services.forEach((service) => {
+			if (service?.slug) slugs.add(`${service.slug}`);
+			if (service?.id) slugs.add(`${service.id}`);
+		});
+
+		return {
+			paths: Array.from(slugs).map((slug) => ({
+				params: { slug },
+			})),
+			fallback: true,
+		};
+	} catch (error) {
+		console.error("Error in getStaticPaths:", error);
+		return { paths: [], fallback: true };
+	}
 }
 
 export async function getStaticProps({ params }) {
-	// fetch single post detail
-	const response = await fetch(`${api.BASE_URL}/service-detail/${params.slug}`);
-	const data = await response.json();
-	return {
-		props: data,
-		revalidate: 1,
-	};
+	try {
+		const response = await fetch(`${api.BASE_URL}/service-detail/${params.slug}`);
+		if (!response.ok) {
+			return {
+				props: { data: null, relatedServices: [], settings: null },
+				revalidate: 60,
+			};
+		}
+		const data = await response.json();
+		return {
+			props: data,
+			revalidate: 60,
+		};
+	} catch (error) {
+		console.error("Error in getStaticProps:", error);
+		return {
+			props: { data: null, relatedServices: [], settings: null },
+			revalidate: 60,
+		};
+	}
 }
 
 export default function ServiceDetails(props) {
 	const global = useContext(GlobalContext);
 	const router = useRouter();
 	const [loading, setLoading] = useState(false);
-	const [service, setService] = useState(null);
-	const [settings, setSettings] = useState(null);
-	const [relatedServices, setRelatedServices] = useState([]);
+	const [service, setService] = useState(props?.data || null);
+	const [settings, setSettings] = useState(props?.settings || null);
+	const [relatedServices, setRelatedServices] = useState(props?.relatedServices || []);
 	const { isThemeDark } = useToggleTheme();
 
 	useEffect(() => {
+		if (!router.isReady || !router.query.slug) return;
 		setLoading(true);
 		fetch(`${api.BASE_URL}/service-detail/${router.query.slug}`)
 			.then((res) => res.json())
 			.then((data) => {
 				if (data.status === "success") {
 					setService(data.data);
-					setRelatedServices(data.relatedServices);
+					setRelatedServices(data.relatedServices || []);
 					setSettings(data.settings);
 				}
 				setLoading(false);
+			})
+			.catch((err) => {
+				console.error(err);
+				setLoading(false);
 			});
-	}, [router]);
+	}, [router.isReady, router.query.slug]);
 
 	return (
 		<>
@@ -81,19 +110,19 @@ export default function ServiceDetails(props) {
 			</Head>
 
 			<NextSeo
-				title={`${props?.data?.title} | Camgotech`}
-				description={props?.data?.metaDesc}
-				canonical={`https://www.camgotech.com/services/${props?.data?.id}`}
+				title={`${props?.data?.title || service?.title || "Service"} | Camgotech`}
+				description={props?.data?.metaDesc || service?.metaDesc}
+				canonical={`https://www.camgotech.com/services/${props?.data?.slug || props?.data?.id || ""}`}
 				openGraph={{
-					url: `https://www.camgotech.com/services/${props?.data?.id}`,
-					title: `${props?.data?.title} | Camgotech`,
-					description: props?.data?.metaDesc,
+					url: `https://www.camgotech.com/services/${props?.data?.slug || props?.data?.id || ""}`,
+					title: `${props?.data?.title || service?.title || "Service"} | Camgotech`,
+					description: props?.data?.metaDesc || service?.metaDesc,
 					images: [
 						{
-							url: `${api.FILE_URI}${props?.data?.image}`,
+							url: `${api.FILE_URI}${props?.data?.image || service?.image || ""}`,
 							width: 850,
 							height: 650,
-							alt: props?.data?.title,
+							alt: props?.data?.title || service?.title || "Service",
 						},
 					],
 					site_name: "camgotech",
@@ -128,7 +157,7 @@ export default function ServiceDetails(props) {
 
 			{service ? <ServicesDetailsContent service={service} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} /> : null}
 
-			{relatedServices.length > 0 ? (
+			{relatedServices?.length > 0 ? (
 				<div className="radius-0">
 					<ServiceSlider isThemeDark={isThemeDark} hasBgColor={true} services={relatedServices} setting={settings?.service} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} related_service={true} />
 				</div>
