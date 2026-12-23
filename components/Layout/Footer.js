@@ -147,6 +147,11 @@ const Footer = () => {
 											<a style={{ fontSize: "19px" }}>Privacy Policy</a>
 										</Link>
 									</li>
+									<li>
+										<Link href="/sitemap">
+											<a style={{ fontSize: "19px" }}>Sitemap</a>
+										</Link>
+									</li>
 								</ul>
 							</div>
 						</div>
