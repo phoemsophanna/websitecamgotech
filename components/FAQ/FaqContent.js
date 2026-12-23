@@ -14,7 +14,7 @@ const FaqContent = ({ faqs, background, isThemeDark }) => {
 					</div>
 
 					<div className="faq-accordion">
-						<Accordion preExpanded={[0]}>
+						<Accordion allowMultipleExpanded={true} allowZeroExpanded={true}>
 							{faqs.map((el, index) => (
 								<AccordionItem uuid={index} key={index}>
 									<AccordionItemHeading>

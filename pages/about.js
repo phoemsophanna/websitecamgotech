@@ -91,7 +91,7 @@ export default function About(props) {
 
 			<Skills skillsets={skillsets} setting={settings?.skillset} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} isThemeDark={isThemeDark} />
 
-			<Partners technologies={technologies} background={`${isThemeDark ? "/images/5.our-technology.png" : "/images/Midnight_Blue_Digital_Network.png"}`} />
+			<Partners technologies={technologies} isThemeDark={isThemeDark} background={`${isThemeDark ? "/images/5.our-technology.png" : "/images/Midnight_Blue_Digital_Network.png"}`} />
 
 			<Footer />
 		</>

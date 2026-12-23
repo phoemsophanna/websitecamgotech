@@ -12,30 +12,51 @@ import Script from "next/script";
 import useToggleTheme from "@/utils/useToggleTheme";
 
 export async function getStaticProps() {
-	// fetch single post detail
-	const response = await fetch(`${api.BASE_URL}/service-page`);
-	const data = await response.json();
-	return {
-		props: data,
-		revalidate: 1,
-	};
+	try {
+		const response = await fetch(`${api.BASE_URL}/service-page`);
+		if (!response.ok) {
+			return {
+				props: { services: [], skillsets: [], settings: null },
+				revalidate: 60,
+			};
+		}
+		const data = await response.json();
+		return {
+			props: data,
+			revalidate: 60,
+		};
+	} catch (error) {
+		console.error("Error in getStaticProps (/services):", error);
+		return {
+			props: { services: [], skillsets: [], settings: null },
+			revalidate: 60,
+		};
+	}
 }
 
 export default function Services2(props) {
 	const global = useContext(GlobalContext);
-	const [services, setServices] = useState([]);
-	const [skillsets, setSkillset] = useState([]);
-	const [settings, setSettings] = useState(null);
+	const [services, setServices] = useState(props?.services || []);
+	const [skillsets, setSkillset] = useState(props?.skillsets || []);
+	const [settings, setSettings] = useState(props?.settings || null);
 	const { isThemeDark } = useToggleTheme();
 	useEffect(() => {
 		fetch(`${api.BASE_URL}/service-page`)
-			.then((res) => res.json())
+			.then((res) => {
+				if (!res.ok) {
+					throw new Error(`HTTP ${res.status}`);
+				}
+				return res.json();
+			})
 			.then((data) => {
 				if (data.status === "success") {
 					setSettings(data.settings);
-					setServices(data.services);
-					setSkillset(data.skillsets);
+					setServices(data.services || []);
+					setSkillset(data.skillsets || []);
 				}
+			})
+			.catch((err) => {
+				console.error("Error fetching /service-page:", err);
 			});
 	}, []);
 	return (
@@ -71,7 +92,7 @@ export default function Services2(props) {
 
 			<AllServicesCardStyle2 services={services} setting={settings?.service} background={`url(${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"})`} />
 
-			<Skills bgColor="skill-area ptb-100 service-area" skillsets={skillsets} setting={settings?.skillset} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} />
+			<Skills bgColor="skill-area ptb-100 service-area" skillsets={skillsets} setting={settings?.skillset} isThemeDark={isThemeDark} background={`${isThemeDark ? "/images/1.Black-Darkness.webp" : "/images/theme_blue.jpg"}`} />
 
 			<Footer />
 		</>

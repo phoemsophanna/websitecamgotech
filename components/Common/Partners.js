@@ -3,11 +3,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper";
 import { api } from "@/utils/config";
 import AnimatedText from "./AnimatedText";
+import useToggleTheme from "@/utils/useToggleTheme";
 
 const Partners = ({ technologies, background, isThemeDark }) => {
+	const { isThemeDark: themeDark } = useToggleTheme();
+	const dark = isThemeDark !== undefined ? isThemeDark : themeDark;
 	return (
 		<>
-			<div className="partner-area homepage" style={{background: `${isThemeDark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
+			<div className="partner-area homepage" style={{background: `${dark ? "linear-gradient(135deg, #0E0E11 0%, #060607 45%, #000000 100%)" : "linear-gradient(60deg, #010522 0%, #000A3B 50%, #010D49 85%, #000C40 100%)"} `}}>
 				<div className="partner-marquee">
 					<div className="section-title">
 						<AnimatedText as="h2" className="title" html={"Our Technology"} />
